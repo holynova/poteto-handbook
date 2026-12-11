@@ -1,0 +1,14 @@
+.git/
+.github/
+node_modules/
+.wrangler/
+.env
+.env.*
+src/
+scripts/
+prototypes/
+data/raw_tweets.json
+README.md
+package.json
+.gitignore
+.assetsignore

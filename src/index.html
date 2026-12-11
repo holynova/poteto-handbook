@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F4EE" />
+  <title>@poteto 程序员实战与 Prompt 手册 | Editorial Field Manual</title>
+  <meta name="description" content="整理自 Lauren Tan (@poteto) 的 26 篇程序员实战干货与 33 段可一键复制英文原版 Prompt：涵盖 pstack 工程技能、验证闭环、TLA+ 形式化建模与多 Agent 自动化。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="@poteto 程序员实战与 Prompt 手册" />
+  <meta property="og:description" content="26 篇 AI 工程实战干货 · 33 段可一键复制 Prompt · 中英双语对照口袋手册" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="@poteto 程序员实战与 Prompt 手册" />
+  <meta name="twitter:description" content="26 篇 AI 工程实战干货 · 33 段可一键复制 Prompt · 中英双语对照口袋手册" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <img src="./favicon.svg" alt="" width="34" height="34" />
+          </div>
+          <div class="brand-copy">
+            <div class="eyebrow">POTETO FIELD MANUAL · @poteto</div>
+            <h1 class="site-title">程序员实战与 Prompt 手册</h1>
+          </div>
+        </div>
+        <p class="site-subtitle" id="siteSubtitle">
+          Lauren Tan（SpaceXSI · Grok @Bot &amp; pstack 作者）实战干货双语精编，含一键复制英文原版 Prompt。
+        </p>
+        <div class="masthead-meta">
+          <span class="meta-pill" id="statsPill">26 条干货 · 33 段可复制</span>
+          <div class="masthead-links">
+            <a class="head-link" href="https://x.com/poteto" target="_blank" rel="noopener noreferrer">@poteto X ↗</a>
+            <a class="head-link" href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener noreferrer">pstack 源码 ↗</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="sticky-controls" role="region" aria-label="筛选与检索栏">
+      <div class="controls-inner">
+        <div class="search-row">
+          <div class="search-box-wrap">
+            <input
+              type="search"
+              class="search-input"
+              id="searchInput"
+              placeholder="搜索 Prompt、/技能、关键词..."
+              autocomplete="off"
+              aria-label="搜索干货与提示词"
+            />
+          </div>
+          <button type="button" class="chip-btn" id="promptFilterBtn" aria-pressed="false" title="只看包含可复制 Prompt/命令的条目">
+            仅Prompt
+          </button>
+          <button type="button" class="chip-btn" id="favFilterBtn" aria-pressed="false" title="只看已收藏条目">
+            ★ <span id="favCount">0</span>
+          </button>
+          <button type="button" class="chip-btn" id="langCycleBtn" aria-pressed="false" title="切换中英双语/仅中文/仅英文">
+            双语
+          </button>
+        </div>
+        <div class="cat-tabs no-scrollbar" id="catTabs" role="tablist" aria-label="分类导航"></div>
+      </div>
+    </div>
+
+    <main class="main-content" id="mainContent">
+      <div class="result-bar" id="resultBar" aria-live="polite"></div>
+      <div class="card-list" id="cardList"></div>
+    </main>
+
+    <footer class="site-footer">
+      <p>内容整理自 <a href="https://x.com/poteto" target="_blank" rel="noopener noreferrer">@poteto (Lauren Tan)</a> 公开帖子与长文章 · 仅作编程学习与提示词参考</p>
+      <p class="footer-note" id="collectedNote"></p>
+    </footer>
+  </div>
+
+  <button type="button" class="back-to-top" id="backToTopBtn" hidden aria-label="回到顶部">
+    ↑ 顶部
+  </button>
+
+  <dialog id="imgDialog" closedby="any" aria-labelledby="imgDialogTitle">
+    <div class="lightbox-card">
+      <div class="lightbox-head">
+        <span id="imgDialogTitle">原帖配图预览</span>
+        <button type="button" class="lightbox-close" id="imgCloseBtn" aria-label="关闭图片预览">✕</button>
+      </div>
+      <img id="imgDialogImg" src="" alt="原帖图表放大预览" />
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data/data-bundle.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
