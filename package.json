@@ -1,6 +1,6 @@
 {
   "name": "poteto-handbook",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Mobile-first bilingual handbook of @poteto's engineering practices, pstack workflows, and copy-ready prompts.",
@@ -8,5 +8,9 @@
     "dev": "python3 -m http.server 4318 --bind 127.0.0.1 --directory dist",
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "qrcode": "^1.5.4"
   }
 }

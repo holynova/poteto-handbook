@@ -1,19 +1,43 @@
-# poteto 程序员实战与 Prompt 手册
+[English](./README.md) | [简体中文](./README.zh-CN.md)
 
-整理自 Lauren Tan（[@poteto](https://x.com/poteto)，SpaceXSI Principal Engineer，Grok @Bot 与 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 作者）公开推文与长文章的移动端双语参考手册。
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="poteto-handbook Editorial Field Manual hero showing 26 curated engineering notes and 33 copyable prompts" />
+</p>
 
-## 核心特性
+# poteto-handbook
 
-- **26 条实战干货**：覆盖高杠杆 Prompt 技巧、验证闭环与 TLA+ 形式化方法、`pstack` 工程工作流、Agent 友好代码库治理、多 Bot 自动化流水线。
-- **33 段一键复制**：所有英文原版 Prompt、斜杠命令、Feature Map 模板、Checklist 均支持一键复制与中英切换。
-- **双语对照 & 移动优先**：编辑部口袋手册风格（暖白纸感、衬线标题、单栏拇指友好触控），支持本地收藏（`localStorage`）、关键词检索、条目直达链接与原图灯箱。
+A mobile-first, bilingual (English / Chinese) field manual distilling practical AI coding workflows, verification loops, `pstack` skills, and ready-to-paste prompts from Lauren Tan ([@poteto](https://x.com/poteto), Principal Engineer at SpaceXSI).
 
-## 本地构建与预览
+## Highlights
+
+- **26 Curated Engineering Notes**: Filtered from `@poteto`'s public X posts, threads, and long-form articles across 5 categories—High-Leverage Prompts, Verification Loops & Formal Methods, `pstack` Workflows, Agent-Friendly Engineering, and Multi-Bot Automation.
+- **33 One-Tap Copy Blocks**: Verbatim English prompts, slash commands, Feature Map templates, and engineering checklists with instant clipboard copy and Chinese reference toggles.
+- **Mobile Editorial Reading**: Warm-paper single-column layout (`v1.0.1`), local favorites (`localStorage`), deep-linked cards (`#item-<id>`), zoomable original diagrams, and a 1080px PNG share card generator with local QR codes.
+
+## Live Demo & Preview
+
+- **Live Demo**: [https://tools.xiaosang.cc/poteto-handbook/](https://tools.xiaosang.cc/poteto-handbook/)
+- **Source Repo**: [https://github.com/holynova/poteto-handbook](https://github.com/holynova/poteto-handbook)
+
+<p align="center">
+  <img src="./assets/screenshot.png" width="360" alt="poteto-handbook mobile field manual screenshot at 390px width" />
+</p>
+
+<p align="center">
+  <img src="./assets/qr.png" width="180" alt="Scan QR code to open poteto-handbook on mobile" />
+</p>
+
+## Run Locally
 
 ```bash
-npm run build
-npm run check
-npm run dev
+pnpm install
+pnpm run build
+pnpm run check
+pnpm run dev
 ```
 
-构建产物输出至 `dist/`（仅包含公开页面、精简数据与被引用配图）。
+Open `http://127.0.0.1:4318/` to preview the built static bundle (`dist/`).
+
+## Deploy
+
+This tool is published under the `tools.xiaosang.cc` static tools hub (`hub-tools` on Cloudflare Pages) from the `main` branch `dist/` artifact. See the [Tools Hub Publishing Guide](https://github.com/holynova/holynova.github.io/blob/master/scripts/tools-hub.md).

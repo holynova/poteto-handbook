@@ -6,15 +6,20 @@
   <meta name="theme-color" content="#F7F4EE" />
   <title>@poteto 程序员实战与 Prompt 手册 | Editorial Field Manual</title>
   <meta name="description" content="整理自 Lauren Tan (@poteto) 的 26 篇程序员实战干货与 33 段可一键复制英文原版 Prompt：涵盖 pstack 工程技能、验证闭环、TLA+ 形式化建模与多 Agent 自动化。" />
+  <link rel="canonical" href="https://tools.xiaosang.cc/poteto-handbook/" />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tools.xiaosang.cc/poteto-handbook/" />
   <meta property="og:title" content="@poteto 程序员实战与 Prompt 手册" />
   <meta property="og:description" content="26 篇 AI 工程实战干货 · 33 段可一键复制 Prompt · 中英双语对照口袋手册" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://tools.xiaosang.cc/poteto-handbook/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="@poteto 程序员实战与 Prompt 手册" />
   <meta name="twitter:description" content="26 篇 AI 工程实战干货 · 33 段可一键复制 Prompt · 中英双语对照口袋手册" />
+  <meta name="twitter:image" content="https://tools.xiaosang.cc/poteto-handbook/og-image.png" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="e01c9f78-4607-4e60-b01c-77c8190b12b4" data-domains="tools.xiaosang.cc,poteto-handbook.pages.dev"></script>
 </head>
 <body>
   <div class="page-shell">
@@ -22,7 +27,7 @@
       <div class="masthead-inner">
         <div class="brand-row">
           <div class="brand-mark" aria-hidden="true">
-            <img src="./favicon.svg" alt="" width="34" height="34" />
+            <img src="./favicon.svg" alt="" width="38" height="38" />
           </div>
           <div class="brand-copy">
             <div class="eyebrow">POTETO FIELD MANUAL · @poteto</div>
@@ -33,10 +38,17 @@
           Lauren Tan（SpaceXSI · Grok @Bot &amp; pstack 作者）实战干货双语精编，含一键复制英文原版 Prompt。
         </p>
         <div class="masthead-meta">
-          <span class="meta-pill" id="statsPill">26 条干货 · 33 段可复制</span>
+          <div class="meta-pills">
+            <span class="meta-pill" id="statsPill">26 条干货 · 33 段可复制</span>
+            <span class="version-pill" id="versionPill">v__APP_VERSION__</span>
+          </div>
           <div class="masthead-links">
+            <button type="button" class="head-action-btn" id="openSiteShareBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+              分享手册
+            </button>
+            <a class="head-link" href="https://github.com/holynova/poteto-handbook" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <a class="head-link" href="https://x.com/poteto" target="_blank" rel="noopener noreferrer">@poteto X ↗</a>
-            <a class="head-link" href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener noreferrer">pstack 源码 ↗</a>
           </div>
         </div>
       </div>
@@ -75,7 +87,11 @@
     </main>
 
     <footer class="site-footer">
-      <p>内容整理自 <a href="https://x.com/poteto" target="_blank" rel="noopener noreferrer">@poteto (Lauren Tan)</a> 公开帖子与长文章 · 仅作编程学习与提示词参考</p>
+      <p>
+        内容整理自 <a href="https://x.com/poteto" target="_blank" rel="noopener noreferrer">@poteto (Lauren Tan)</a> 公开推文 ·
+        <a href="https://github.com/holynova/poteto-handbook" target="_blank" rel="noopener noreferrer">GitHub 仓库</a> ·
+        <span>v__APP_VERSION__</span>
+      </p>
       <p class="footer-note" id="collectedNote"></p>
     </footer>
   </div>
@@ -94,8 +110,30 @@
     </div>
   </dialog>
 
+  <dialog id="shareDialog" closedby="any" aria-labelledby="shareDialogTitle">
+    <div class="share-modal-card">
+      <div class="share-modal-head">
+        <div>
+          <h2 id="shareDialogTitle" class="share-modal-title">分享卡片预览</h2>
+          <p class="share-modal-sub" id="shareModalSub">含本地生成的跳转二维码，可保存长图或直接复制链接</p>
+        </div>
+        <button type="button" class="share-close-btn" id="shareCloseBtn" aria-label="关闭分享弹窗">✕</button>
+      </div>
+      <div class="share-canvas-wrap">
+        <canvas id="shareCanvas" aria-label="分享卡片画布预览"></canvas>
+      </div>
+      <p class="share-status" id="shareStatus" aria-live="polite"></p>
+      <div class="share-actions">
+        <button type="button" class="share-btn share-btn-primary" id="shareDownloadBtn">下载 PNG 卡片</button>
+        <button type="button" class="share-btn share-btn-secondary" id="shareNativeBtn" hidden>系统分享</button>
+        <button type="button" class="share-btn share-btn-secondary" id="shareCopyBtn">复制直达链接</button>
+      </div>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="./vendor/qrcode.min.js"></script>
   <script src="./data/data-bundle.js"></script>
   <script src="./app.js"></script>
 </body>
