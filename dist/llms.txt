@@ -1,0 +1,439 @@
+# Poteto AI Engineering & Prompt Field Manual
+
+> Curated bilingual field manual from Lauren Tan (lauren) (@poteto, https://x.com/poteto).
+> 26 curated notes, 33 verbatim copyable blocks (2026-01-22 to 2026-12-02).
+
+## Categories
+
+- **High-Leverage Prompts & Prompting** (高杠杆 Prompt 与提示词技巧): Ready-to-paste English prompts, prompting heuristics, and power prompts for codebase auditing, re-architecting, and state-machine modeling.
+- **Verification Loops & Formal Methods** (验证闭环与形式化方法): Closing the loop with agent-friendly verification CLIs, Feature Maps, TLA+ formal modeling, and statecharts to shrink human review.
+- **pstack & Deep Agent Workflows** (pstack 与深度 Agent 工作流): The pstack skill suite, planning with code/prototypes over abstract docs, context-first deepcoding, and Cloud Agents + Projects.
+- **Agent-Friendly Software Engineering** (Agent 时代的软件工程最佳实践): Fixing the environment instead of micromanaging agents, banning comment rot, avoiding bandaid fixes, and shipping high-quality code at scale.
+- **Multi-Bot Orchestration & Automation** (多 Bot 协作与工作流自动化): Goal-first automation mental models, event-driven routines, automated release/QA fuzz swarms, self-healing maintenance loops, and multiplayer Projects.
+
+## Notes & Verbatim Prompts
+
+### Your Prompts Should Feel a Little Delusional / 好 Prompt 要带一点“狂妄感”：4 句高目标指令
+- ID: `2126754224843473374` | Category: `prompts` | Date: 2026-11-28
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2126754224843473374
+- Source: https://x.com/poteto/status/2126754224843473374
+- Summary (EN): Push agents out of timid bandaid mode by setting seemingly delusional targets—100x speedups, halving code safely, converting past bugs into property tests, and formally proving implicit invariants.
+- Summary (ZH): 不要只让 Agent 做保守小修。用带有极高目标锚点的短句（100 倍提速、无损删半数代码、把历史 Bug 全转成属性测试、提取并形式化证明隐式不变量）能迫使 Agent 重新审视全局架构。
+
+#### 100x Performance Prompt (极限性能优化 Prompt)
+```text
+make this 100x faster. profile first, prove the bottleneck empirically, and verify the speedup with before/after measurements.
+```
+
+#### Codebase Reduction Prompt (大刀阔斧精简代码 Prompt)
+```text
+delete half the codebase without breaking anything. identify dead paths, redundant abstractions, and over-engineered indirections, and prove nothing regresses.
+```
+
+#### Bug-to-Property-Test Prompt (历史 Bug 转属性测试 Prompt)
+```text
+turn every bug we've ever fixed into a property test. inspect git log for past bug fixes and write generalized invariants that prevent entire classes of those bugs.
+```
+
+#### Implicit Invariants & Counterexamples Prompt (隐式不变量挖掘与形式化证明 Prompt)
+```text
+find all implicit invariants, formally prove them or find counterexamples.
+```
+
+### Prompt Cheat Code: Sprinkle in "empirical(ly)" / Prompt 作弊码：在指令里加上“empirical(ly)”
+- ID: `2127183911050690606` | Category: `prompts` | Date: 2026-11-29
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2127183911050690606
+- Source: https://x.com/poteto/status/2127183911050690606
+- Summary (EN): Adding 'be empirical' or 'prove empirically' to prompts acts as a cheat code that stops agents from guessing and forces them to run measurements, traces, or reproductions.
+- Summary (ZH): 在提示词中顺手加入“be empirical”或“prove empirically”，能显著抑制模型拍脑袋编造推理，逼着它去跑基准、看日志、抓 Profile 或复现现象，用真实运行数据说话。
+
+#### Empirical Verification Suffix (实证约束后缀（可追加到任意 Prompt 末尾）)
+```text
+Be empirical. Do not guess or assume—prove every claim empirically by running the code, capturing measurements/logs, and showing the observed output.
+```
+
+### Learn New Words: You Can Only Ask For What You Can Imagine (+ /reframe) / 你只能要求出你能想象到的东西：12 个高阶工程词汇 + /reframe
+- ID: `2128224903812006072` | Category: `prompts` | Date: 2026-12-02
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2128224903812006072
+- Source: https://x.com/poteto/status/2128224903812006072
+- Summary (EN): Lists 12 high-leverage technical terms across game feel, UX, and formal systems—you can only prompt what you can name—and pairs them with pstack's `/reframe` skill to translate fuzzy intent into crisp terminology.
+- Summary (ZH): 给出 12 个横跨游戏手感、前端体验、信息架构与分布式系统/形式化验证的高精确词汇（coyote time、hitstop、perceived latency、optimistic UI、information scent、linearizability 等），并配套 pstack 的 `/reframe` 技能把模糊意图转译为精准工程术语。
+
+#### 12 High-Leverage Engineering Terms (12 个高杠杆工程词汇速查清单)
+```text
+• coyote time
+• hitstop
+• impact frame
+• perceived latency
+• optimistic UI
+• graceful degradation
+• progressive disclosure
+• information scent
+• liveness
+• deadlock freedom
+• linearizability
+• vacuously true
+```
+
+#### Reframe Fuzzy Intent into Precise Terminology (模糊需求转专业术语 Prompt（/reframe 思路）)
+```text
+/reframe Here is roughly what I want, though I'm struggling to name it precisely: <describe feel/behavior>. Map this to established domain terms (UI/UX, game feel, systems, or formal properties), explain the tradeoffs, and rewrite my prompt using exact terminology.
+```
+
+### Indirect Prompting & "In Your Own Words": Supervising Someone Smarter Than You / 间接提问与“用你自己的话复述”：管理比你更聪明的 Agent
+- ID: `2097732320606507506-prompts` | Category: `prompts` | Date: 2026-09-09
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2097732320606507506-prompts
+- Source: https://x.com/poteto/status/2097732320606507506
+- Summary (EN): Before coding, ask the agent to restate noisy threads in its own plain English to catch misunderstandings early without biasing it with your guesses; combine `/how`, `/why`, `/teach`, and `/recall` to rebuild mental models.
+- Summary (ZH): 在改动任何代码前，用间接 Prompt 让 Agent 先用大白话复述问题本质，既能压缩噪音、第一时间揪出理解偏差，又避免人类先入为主的错误假设带偏模型；再搭配 `/how`（查运行时机制）、`/why`（查 Git/PR/Issue 历史意图）、`/teach`（权衡讲解）与 `/recall`（召回历史对话）。
+
+#### Restate Problem in Own Words Prompt (让 Agent 用自己的话复述问题 Prompt)
+```text
+/poteto-mode read this thread/issue. Do NOT edit code yet. Restate in your own words and in plain English what you think the underlying issue is, what evidence supports it, and what assumptions need checking.
+```
+
+#### Explain Tradeoffs Prompt (/teach) (方案取舍反问 Prompt（/teach 思路）)
+```text
+/teach me why you implemented it this way and not <alternative approach>. what were the tradeoffs you made and why? Back it up by citing the actual code paths you read.
+```
+
+#### Recall + How/Why Compound Prompt (跨会话上下文召回 + 调研组合 Prompt)
+```text
+/recall the work i did recently on <subsystem> and then read this bug report. use /how and /why to understand how our current implementation works and why it was built that way.
+```
+
+### Agent-Friendly Re-architecture & Codebase Gardening Power Prompts / 重架构与“仓库除草”核弹级 Power Prompts（含 pstack NSWF 提示词）
+- ID: `2111133080526495985-prompts` | Category: `prompts` | Date: 2026-10-16
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2111133080526495985-prompts
+- Source: https://x.com/poteto/status/2111133080526495985
+- Summary (EN): Combines @poteto's two flagship re-architecture prompts with Ray Fernando's pstack NSWF prompt she endorsed: mine git logs and review feedback for recurring mistakes, then eliminate them via architecture, types, actionable lints, and formal/E2E checks.
+- Summary (ZH): 汇总 `@poteto` 本人提供的两段重磅“环境改造”Prompt（分别来自信任金字塔帖与 `/correct` 帖），以及她转推认证的社区爆款 `pstack NSWF` 提示词：先翻 Git 日志/评审历史找反复犯错点，再依次用架构 -> 类型 -> 报错即指明修法的 Lint -> 形式化模型与真实 E2E 把错误彻底封死。
+
+#### Poteto Agent-Friendly Re-architecture Prompt (仓库历史踩坑挖掘 + Agent 友好重架构 Prompt（原版）)
+```text
+1. look through my slack/chat messages and code review comments where i've given feedback on PRs, code, architecture
+2. use /recall on my past transcripts to learn how i steer agents
+3. /poteto-mode use /correct and /architect on past commits to find the most common pitfalls agents fall into, then propose a plan to rearchitect the code i own so it's more agent friendly. answer open questions with prototyping rather than defer to me, and back the plan with real data.
+4. before you begin, use /sharpen + /in-your-own-words and confirm this prompt with me
+```
+
+#### pstack NSWF Repo Gardening Prompt (Endorsed by @poteto) (pstack “NSWF” 仓库彻底重构 Prompt（@poteto 转发推荐）)
+```text
+Use /poteto-mode on this repo. First, find the mistakes agents and humans keep repeating here: read the git log, past bug fixes and review comments. Then make each one impossible instead of documenting it. Try architecture first, then types, then a lint whose error names the fix, then a test. Delete comments that restate code, and encode the constraint behind any comment that matters (/no-comments). Where concurrency, retries or state machines cause real bugs, write a formal model that replays a past bug and fails on it (/create-formal-verification-skill), and run it in CI. Replace unit tests that pin implementation with those models plus real DB and e2e tests, but keep every test that guards security or legal behavior. Ship one verifiable PR per step, and prove each check catches a real past mistake before you trust it.
+```
+
+### Code Comment Audit & Lint Ratchet Prompts (/no-comments) / 代码注释审计与 Lint 清理 Prompt（/no-comments + 注释四分法）
+- ID: `2123898792487576021` | Category: `prompts` | Date: 2026-11-20
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2123898792487576021
+- Source: https://x.com/poteto/status/2123898792487576021
+- Summary (EN): Includes @poteto's `/no-comments` swarm cleanup prompt and the comment-categorization prompt she endorsed (Tautology, Excuse, Stale, Decision Record), replacing excuses with refactoring/issues and enforcing a lint ratchet.
+- Summary (ZH): 提供 `@poteto` 的 `/no-comments` Swarm 清理 Prompt，以及她转推推荐的 Matt Pocock 注释四分类审计 Prompt（同义反复 / 掩盖 Hack 的借口 / 过期信息 / 决策记录），将真正有用的架构决策迁入 ADR 并用渐进式（Ratchet）Lint 规则封禁新增废话注释。
+
+#### @poteto /no-comments Swarm Prompt (多 Agent 并发清理废话注释 Prompt（@poteto 原版）)
+```text
+create a project agent that uses /poteto-mode to spawn a /swarm to use /no-comments and identify useless code comments we can prune in my repo. come back with a high level plan of which of these workarounds would be best solved by refactoring and which we can straight up delete
+```
+
+#### 4-Category Comment Audit & Lint Ratchet Prompt (注释四分法审计 + Lint 棘轮规则 Prompt（@poteto 推荐）)
+```text
+Take a look at every code comment in <my codebase | this section of the code>.
+
+Categorise each comment as:
+
+- Tautology: simply repeats what is already visible from the code
+- Excuse: many comments allow the agent to get away with a hacky implementation, which then gets propagated through the code
+- Stale: references code or implementation information that is no longer relevant
+- Decision Record: documents an important, non-obvious decision about the code
+
+For each comment, take this action:
+
+- Tautology/Stale: delete the comment
+- Excuse: delete the comment and file an issue to fix the hacky implementation
+- Decision Record: move it into an ADR
+
+Once this is done:
+
+- Create a lint rule banning comments for <my codebase | this section of the code>
+- Take a ratchet approach, assuming not all comments will be deleted this PR
+- Create a /delete-comment skill in this repository so we can repeat this process later
+- Estimate for me how many lines of code we'll shed by deleting all comments
+```
+
+### Find Implicit State Machines -> Formal Model & Statechart Prompt / 两步挖出应用里的隐式状态机：建模 + 可视化状态图 Prompt
+- ID: `2119521036660314339` | Category: `prompts` | Date: 2026-11-08
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2119521036660314339
+- Source: https://x.com/poteto/status/2119521036660314339
+- Summary (EN): Pair 'find all implicit state machines in my app' with modeling each subsystem formally and visualizing user flows as statecharts so edge-case bugs jump off the page.
+- Summary (ZH): 先让 Agent 找出应用里隐藏的隐式状态机，接着按子系统逐一生成形式化验证模型（如 TLA+），再用 `/statechart` 画成人类一眼能看懂的状态流转图，把隐藏的边界状态和死角直接摊在眼前。
+
+#### 2-Step State Machine Discovery & Modeling Prompt (两步状态机审计与建模组合 Prompt)
+```text
+Step 1: Find all of the implicit state machines in my app and list every state, event, and transition.
+Step 2: Use /create-formal-verification-skill to model these state machines (e.g. TLA+), one skill per subsystem, and use /statechart to visualize my most important user flows and highlight unreachable or broken states.
+```
+
+### High-Density Spec Prompt Example: Synthesizing Game Audio Live in AudioWorklet / 高密度规格 Prompt 范例：如何把一套复杂音频合成系统浓缩成一段 Prompt
+- ID: `2119313623155888626` | Category: `prompts` | Date: 2026-11-08
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2119313623155888626
+- Source: https://x.com/poteto/status/2119313623155888626
+- Summary (EN): Distills tibo.dog's live AudioWorklet chip-synth and dual-deck DJ stem-mixing engine into three crisp, constraint-packed paragraphs showing what a great architectural prompt looks like.
+- Summary (ZH): `@poteto` 亲手示范如何把 `tibo.dog` 游戏中零经验摸索出来的浏览器端 AudioWorklet 实时合成器与双碟 DJ 无缝切歌引擎，逆向提炼成三段极高信噪比、可直接让 Agent 复现的工程规格 Prompt。
+
+#### AudioWorklet Synth Spec Prompt Example (高密度架构规格 Prompt 范例（AudioWorklet 合成器）)
+```text
+tibo.dog's music is synthesized live in an AudioWorklet. The chip is a Game Boy-style synth with two pulse voices, a 4-bit wave voice, a noise voice and two sound-effect voices, over a stereo synthwave bed: bass, pad, drums, sidechain ducking, ping-pong delay and reverb. The main thread turns game events into music and sound cues and posts them to the worklet, which renders every sample.
+
+Melodies are written by hand as step-sequenced pattern lines, one token per step, played in an order list. Pulse 1 sings the lead. Pulse 2 plays the arp, a chord cycled at 60 Hz, such as C4:47 for C, E and G. The wave voice plays the counter-melody, and the bed carries the bass line and pad chords. Every song runs at 128 BPM, and the biome songs and the first boss song are versions of one main theme. Intensity brings the melody in by layers, with the lead entering at 0.5 and the counter at 0.85. Nothing generates or transposes notes at runtime.
+
+Music plays on two decks. A plain song change is a two-bar crossfade that starts on a bar line. During a run, a DJ mixes songs like a live set. It holds each song for at least sixteen bars, starts a mix only on an eight-bar phrase, and overlaps the decks for four bars. Each song is split into stems (lead, arp, counter, bass, pad), and the stems trade decks on the swap bar. The DJ picks the mix by how closely the two songs match. Two versions of the same theme blend, layering both songs' lead, arp and pad while the bass and counter swap. Songs that share a bar grid duet, with both leads playing across the overlap while the backing changes songs. Any other pair gets a melody mix, which keeps the outgoing lead singing over the incoming backing. The lift and peak tracks are DJ takes. Each keeps its own lead, and its backing is rebuilt to match the current biome's version of the theme.
+```
+
+### Verification Is All You Need: Agent-Friendly CLIs & Feature Maps / 验证是一切的基石：给 Agent 造专用调试 CLI 与 Feature Map
+- ID: `2094457600259842065` | Category: `verification` | Date: 2026-08-31
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2094457600259842065
+- Source: https://x.com/poteto/status/2094457600259842065
+- Summary (EN): Guide to pstack Pt.1: verification is the limiting step. Build a small composable CLI ('Build the Lever') over CDP/simulators with JSON output, maintain a concise Feature Map as materialized memory, and refresh it daily with `/maintain-verification-skill`.
+- Summary (ZH): 《pstack 完全指南 Pt.1》核心方法论：1）Agent 能否自证工作决定了你是不是瓶颈；2）贯彻“Build the Lever”——别只给 Markdown，给它做个轻量 JSON/CLI 操控器（接入 CDP/模拟器），比每次临时写点击脚本省 Token 且可复现；3）用 `Feature Map`（Markdown 实体功能地图）作为压缩的“物化记忆”，省掉 Agent 到处 grep 的上下文消耗；4）每天用 `/maintain-verification-skill` 像运维核心基建一样维护它。
+
+#### Verification CLI Command Checklist (验证技能 CLI 命令清单模板)
+```text
+- Inspection: info, snapshot, screenshot, components
+- Navigation: home, new-session, select-project, select-runtime, scroll
+- Interaction: send, click, click-xy, aria-click, type, press, eval, upload-image, add-context, feature-flag
+- Performance: trace, profile, record, perf-metrics, wait-settle
+- Streaming: console, network-log, network-summary
+- Health & cleanup: doctor, cleanup, watch --restart
+```
+
+#### Feature Map Markdown Template (Feature Map 标准 Markdown 模板)
+```text
+# <Feature Name>
+
+Brief 1-line summary of what this surface/feature does.
+
+## Sub-features
+- sub-feature-id: short description and entry trigger
+
+## How to get to it (user POV)
+Exact click/shortcut steps from the user's perspective.
+
+## Driving it with control-app
+```bash
+node .cursor/skills/verify-app/control-app.mjs press "Meta+Comma"
+node .cursor/skills/verify-app/control-app.mjs snapshot
+```
+- Root locator in a11y tree
+- Expected states & key assertions
+
+## Gotchas
+- Known edge cases, entitlement gates, or focus recovery steps.
+```
+
+#### Feature & Perf Prompts with Verification Proof (带视频/截图自证的新功能 & 性能优化 Prompt)
+```text
+# Build feature with proof
+/poteto-mode build <description of feature, any useful context>. use /control-app to verify your changes and show me a video and screenshots as proof
+
+# Perf optimization with trace & swarm
+spawn a cloud agent to use /poteto-mode to improve the initial loading time of our app. first use /control-app to take a trace of the status quo, and identify opportunities for improvement. then do a targeted fix and use /control-app + a /swarm to confirm the win
+```
+
+### The Inverse Pyramid of Agent Trust: Codebase > Static Analysis > Prose > Human Review / 信任 Agent 产出的“倒金字塔”模型：代码库 > 静态分析 > 提示词 > 人工审查
+- ID: `2111133080526495985` | Category: `verification` | Date: 2026-10-16
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2111133080526495985
+- Source: https://x.com/poteto/status/2111133080526495985
+- Summary (EN): Agents mimic existing code and take the shortest path. Invest effort in an inverse pyramid: (1) codebase architecture & strong types (most deterministic & token-efficient), (2) static analysis/lint/CI/TLA+, (3) minimal prose (AGENTS.md/skills), and (4) human review last.
+- Summary (ZH): Agent 喜欢抄现有代码、走最短路径。要想更放心交出自主权，投入产出比从高到低构成一个“倒金字塔”：最顶层投入最大精力做代码库结构与强类型边界（确定性最高、最省 Token），其次是 Lint/测试/CI/TLA+ 静态检查，再次才是精简的 Prose（注释/AGENTS.md/Skills），最底层才是无法扩展的人肉 Review。
+
+#### Inverse Pyramid Priority Rubric (防错投入优先级检查表（倒金字塔）)
+```text
+1. Codebase & Architecture (types, invariants, boundaries — make the easy thing the right thing)
+2. Static Analysis (custom lint rules, tests, CI, formal verification / TLA+)
+3. Prose (minimal comments, AGENTS.md, skills — only what cannot be mechanically enforced)
+4. Human Review (focus on environment design & high-level artifacts rather than line-by-line PR reading)
+```
+
+### Tempering Expectations on Formal Methods: TLA+, Proofs, Bounded Checking & Statecharts / 形式化方法祛魅：TLA+/定理证明/有界模型检测的取舍与三层防御
+- ID: `2118416074601545968` | Category: `verification` | Date: 2026-11-05
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2118416074601545968
+- Source: https://x.com/poteto/status/2118416074601545968
+- Summary (EN): Formal methods prove code matches a spec under assumptions, not that the spec matches human intent. Compares TLA+/TLC, Lean/Dafny proofs, and CBMC/Kani bounded checking, advocating a layered stack paired with `/statechart` diagrams to verify intent.
+- Summary (ZH): 形式化验证不能保证代码“无 Bug”，只能保证“在特定假设下代码符合 Spec”；而软件是为人写的，Spec 对不对只有人类能判断。对比了 TLA+/TLC（适合 E2E 系统属性、改动成本低但有 Spec 漂移风险）、定理证明（Lean/Dafny 覆盖全输入但工作量大）、有界模型检测（CBMC/Kani 直接跑在源码上无漂移但只查有限步数），建议用“代码护栏 + 实证测试 + 关键模块形式化验证 + `/statechart` 核对意图”分层防御。
+
+### Why Adversarial Code Reviews Are Mostly a Waste of Tokens / 为什么“多模型对抗性代码评审”大多是在浪费 Token？
+- ID: `2117437607940681849` | Category: `verification` | Date: 2026-11-03
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2117437607940681849
+- Source: https://x.com/poteto/status/2117437607940681849
+- Summary (EN): A candid reversal from @poteto: abstract code review—even multi-model adversarial review—mostly burns tokens on nitpicks and YAGNI hypotheticals. Spend those tokens on empirical execution + formal verification instead.
+- Summary (ZH): `@poteto` 自我推翻早期做法的一条关键反思：抽象的代码评审（包括多模型互相挑刺）收益很低，Agent 极易陷入琐碎细节吹毛求疵和 YAGNI 式的过度脑补；把同样的 Token 拿去做“实证运行验证 + 形式化验证”，命中真 Bug 的效率高得多。
+
+### pstack 10-Second Tutorial & Complete Skills Cheat Sheet / pstack 极速上手与全套工程技能速查表（10 秒教程）
+- ID: `2110757066709356851` | Category: `workflows` | Date: 2026-10-15
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2110757066709356851
+- Source: https://x.com/poteto/status/2110757066709356851
+- Summary (EN): Complete installation and command reference for pstack: `/setup-pstack`, `/poteto-mode` (Opt+Enter in Cursor to pin as Custom Mode), `/poteto-help`, and the full map of research, design, verification, and reflection skills.
+- Summary (ZH): 整理 `pstack` 的 3 步极速上手（`/setup-pstack` 设预算 -> 任何高要求任务加 `/poteto-mode` -> 不确定用啥问 `/poteto-help`），以及全部核心技能清单：调研（`/how` `/why` `/teach` `/recall`）、设计（`/architect` `/arena` `/reframe`）、验证除草（`/create-verification-skill` `/create-formal-verification-skill` `/statechart` `/no-comments` `/correct` `/tdd`）和反思沉淀（`/show-me-your-work` `/reflect` `/automate-me`）。
+
+#### pstack Install & Quick Commands (Cursor 安装与常用斜杠命令)
+```text
+/add-plugin pstack
+/setup-pstack
+/poteto-help
+/poteto-mode <your rigorous task>
+```
+
+### Measure 100 Times, Cut Once: Plan With Code, Prototypes & /architect / 用代码原型代替空洞规划：README 驱动、/architect 竞技场与 4 个实战工作流模板
+- ID: `2097732320606507506` | Category: `workflows` | Date: 2026-09-09
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2097732320606507506
+- Source: https://x.com/poteto/status/2097732320606507506
+- Summary (EN): Pt.2 core workflow: abstract plans give the illusion of progress. Instead, plan through code using README-driven design (Diátaxis), multi-variant prototyping, `/architect` (cross-model type-sketch arena; scrap if `any` leaks appear), and verifiable multi-PR execution.
+- Summary (ZH): 《pstack 完全指南 Pt.2》精髓：抽象 Plan Mode 常制造“假装有进展”的幻觉。正确做法是“用代码来做规划”：1）对公共包用 README 驱动（配合 Diátaxis 四分法 `/technical-writing`）；2）对交互与疑难问题用并行原型开关对比实测；3）对跨模块边界用 `/architect`（跨模型家族起草类型签名 -> 交叉评审 -> 发现到处需要 `any` 就立刻推倒重来）；4）多阶段迁移拆成独立可验证小 PR。附原文 4 大经典实战 Prompt。
+
+#### Example 1: Ambiguous Bug Investigation (实战模板 1：复杂线上 Bug 根因调查)
+```text
+/poteto-mode investigate why <subsystem/workers> periodically fail with <error>. give me a breakdown of what we know, what data you used, and your best hypotheses.
+```
+
+#### Example 2: New Subsystem Boundary (/architect + Prototypes) (实战模板 2：新子系统边界设计与原型验证)
+```text
+/poteto-mode we need to add <new capability, e.g. rate limiting for external webhooks>. /architect this first, and answer any open questions with prototypes. let me review before proceeding.
+```
+
+#### Example 3: Multi-PR Migration with Parity Verification (实战模板 3：大规模多 PR 迁移（含 1:1 回归校验）)
+```text
+/poteto-mode create a plan to migrate <module/UI library> to <target stack>. break the migration into small, verifiable PRs. each PR must have its visual regression tests and live verification steps. i want the final result to be 100% identical compared to the original - bugs included
+```
+
+#### Example 4: Multi-Variant UI Prototype Switcher (实战模板 4：UI 多方案原型录屏选型)
+```text
+/poteto-mode prototype a few options for <feature request>. put 2-3 variations behind a simple switcher, use /control-app and take videos/screenshots + timing measurements for me to review and choose from
+```
+
+### Deepcoding vs Vibecoding: Frontloading High-Signal Context / Deepcoding vs Vibecoding：把上下文“前置导入”，反转痛苦金字塔
+- ID: `2014257661035094246` | Category: `workflows` | Date: 2026-01-22
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2014257661035094246
+- Source: https://x.com/poteto/status/2014257661035094246
+- Summary (EN): Vibecoding works for throwaway prototypes but triggers an 'Agony Pyramid' in large repos because agents grep tech debt into context and copy it. Deepcoding inverts the flow: use isolated subagents to gather high-signal context and frontload specs before coding begins.
+- Summary (ZH): Vibecoding 只描述终点、不给中间约束，适合做一次性原型，但进大型生产仓库就会陷入“痛苦金字塔”——因为 Agent 自己到处 grep 时会把旧代码里的烂模式（比如滥用 `useEffect`）吸进上下文并不断复制。`Deepcoding` 的做法是反转流程：在动笔写第一行代码前，先用子 Agent 隔离搜索高信噪比文档/代码规范/Diff，把正确约束像 `import` 一样前置喂给主上下文。
+
+### Cloud Agents + Projects Over Local Worktrees (Plus Sidebar Hygiene) / 用 Cloud Agents + Projects 替代本地 Worktree 并行，并整理侧边栏上下文
+- ID: `2098165460714057863` | Category: `workflows` | Date: 2026-09-10
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2098165460714057863
+- Source: https://x.com/poteto/status/2098165460714057863
+- Summary (EN): Local git worktrees cap out around ~10 parallel agents and eat disk/ports; invest in Cloud Agents with isolated environments and snapshots. Group scattered (even completed) chats into a persistent Project so a coordinator agent inherits all that context.
+- Summary (ZH): 综合 Part 1 与 Projects 实战经验：1）本地 `git worktree` 吃磁盘和端口，顶多并发 ~10 个；把开发环境配置好后用自带独立电脑与快照的 **Cloud Agents** 才是真正百倍并行的正道；2）用 **Projects** 把散落的相关对话（哪怕是已完成的对话）拖进同一个持久项目里，让协调 Agent 共享完整上下文并顺手清理侧边栏。
+
+### Correct the Environment, Not the Agent (Bonsai Gardening & /correct) / 修剪“盆景”而不是天天微操 Agent：把纠错沉淀成架构与硬约束
+- ID: `2106542593656111276` | Category: `engineering` | Date: 2026-10-04
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2106542593656111276
+- Source: https://x.com/poteto/status/2106542593656111276
+- Summary (EN): Stop micromanaging agents and instead shape the environment like pruning a bonsai tree. Every repeated human intervention should be codified in order of leverage: (1) architecture/data structures, (2) lint rules or tests in CI, (3) skills/rules (`/correct`).
+- Summary (ZH): 别掉进每天微操 Agent 的陷阱。把高速涌入的提交想象成狂野生长的盆景，你的职责是用约束把它修剪成你想要的样子。每次手动纠正 Agent，都按价值从高到低转化一次：1）通过更好的架构或数据结构彻底消除这类问题；2）写成 Lint 规则或测试让 CI 自动拦截；3）再不行才写进 Skill/Rules（对应 pstack 的 `/correct` 技能）。
+
+#### Reflect on Mistakes & Build Deterministic Checks (/correct) (让 Agent 自我复盘并补建硬约束 Prompt（/correct 思路）)
+```text
+/correct Look through our recent corrections and past commits in this repo where agents kept making the same mistake. Categorically eliminate the root cause via architecture or stronger types first; where that's not possible, write a custom lint rule (whose error message explains the exact fix) or a deterministic test.
+```
+
+### Quick Fixes Considered Harmful: Bandaids Spread Like Wildfire via Agents / 警惕“快速小修”：让 Agent 只改最小补丁反而会毁掉代码库
+- ID: `2121646643124809848` | Category: `engineering` | Date: 2026-11-14
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2121646643124809848
+- Source: https://x.com/poteto/status/2121646643124809848
+- Summary (EN): Humans used to write quick bandaids because refactoring took too long. Agents flip that economics—and worse, the next agent will mimic your harmless bandaid everywhere. Ask agents to fix root causes even if the diff is larger.
+- Summary (ZH): 以前手写代码时因为没时间才打临时补丁（Bandaid）；但在 Agent 时代，写完整重构的成本极低，而你放过的一个小小凑合补丁会被下一个 Agent 当成“标准范式”迅速复制到全库。宁可让它做一次彻底的根因修复，也不要留下坏榜样。
+
+#### Root-Cause Fix Prompt (No Bandaids) (拒绝敷衍补丁的修 Bug Prompt)
+```text
+Do NOT apply a quick bandaid or local workaround. Identify the underlying root cause and fix it cleanly at the right architectural layer—even if the refactor touches more files—so future agents don't copy a hack.
+```
+
+### Ban & Delete Most Code Comments: Comments Are Unenforceable Escape Hatches / 封禁并删掉绝大多数代码注释：注释是 Agent 逃避重构的后门
+- ID: `2110149626133438732` | Category: `engineering` | Date: 2026-10-13
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2110149626133438732
+- Source: https://x.com/poteto/status/2110149626133438732
+- Summary (EN): Comments are unstructured, unenforceable text that rot quickly and give agents an excuse to propagate hacks ('just one more workaround'). If code needs explaining, fix it with better names, types, lints, or tests.
+- Summary (ZH): 注释是非结构化、无法被编译器强制校验的文本：它们很快就会过期，而且一条解释“这里为什么临时 Hack”的注释就像病毒一样，让后面的 Agent 理直气壮地继续堆 Hack。如果一段代码需要注释才能看懂，真正的修法是起更好的命名、加更强的类型或写测试。
+
+### 1,150 PRs in 4 Days (tibo.dog): Encoding Context in Filepaths, Lints & Determinism / 4 天合入 1,150 个 PR 的极限工程实战：把所有约束写进构建与文件名
+- ID: `2117043478140276847` | Category: `engineering` | Date: 2026-11-01
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2117043478140276847
+- Source: https://x.com/poteto/status/2117043478140276847
+- Summary (EN): Concrete guardrails from tibo.dog: `.hot.ts` filepath convention + lint banning allocations in hot loops, lint rule per bug, hard 124KB gzipped bundle budget in CI, deterministic input-replay anti-cheat, headless bots tuning difficulty, and TLA+ per subsystem.
+- Summary (ZH): `@poteto` 4 天用 Agent 做出 3D/像素网页游戏 `tibo.dog` 并合入 ~1,150 PRs 的硬核清单：1）把性能上下文编码进文件路径——每帧必跑的代码后缀一律叫 `.hot.ts`，用 Lint 彻底禁止在里面分配内存（禁对象字面量/闭包/`new`），直接消灭 GC 卡顿；2）发现 Bug 就让 Bot 加条 Lint；3）首屏超过 124KB gzipped 构建直接失败；4）全仿真确定性可重放（防高分作弊）；5）无头 Bot 自动打游戏调难度曲线；6）所有像素美术与音乐全用代码生成 + TLA+ 验状态机。
+
+### Managing Agents via High Output Management: Limiting Steps, Leverage & Leaf Migrations / 从《格鲁夫给经理人的第一课》学管理 Agent：瓶颈识别、管理杠杆与逐叶迁移
+- ID: `2069824386283319343` | Category: `engineering` | Date: 2026-06-24
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2069824386283319343
+- Source: https://x.com/poteto/status/2069824386283319343
+- Summary (EN): Applies Andy Grove's *High Output Management* to agent teams: locate the limiting step (verification), build high-leverage deterministic tools, migrate one leaf component at a time after a painful 400K-LOC lesson, and follow the 5-step trust ladder.
+- Summary (ZH): 《Loops You Can Trust》核心工程原则：1）参考安迪·格鲁夫的“三分钟水煮蛋”，先找到全流程的限制步骤（如今是验证与复现）；2）把人类时间花在能放大所有 Agent 产出的“管理杠杆”（造工具、抽 Codemod、做验证脚本）；3）从 40 万行一次性大迁移踩坑得出的铁律——“在价值最低的阶段拦截缺陷”：改成每次只迁移一个叶子组件，跨明暗高对比主题全状态截屏对比；4）5 条交付铁律（先手工摸清标准 -> 给齐工具 -> 每步自证且随时能停线 -> 读日志沉淀 Skill -> 赢得信任再无人值守）。
+
+#### 5-Step Checklist for Trustworthy Agent Loops (可信 Agent 流水线 5 条检查清单)
+```text
+1. Do the work by hand first, so you know what good looks like.
+2. Give agents the same tools and signals you use.
+3. Make every stage prove its work and stop when it doesn't meet the bar.
+4. Read the transcripts and turn recurring failures into tools, skills, or evals.
+5. Make loops autonomous only after it earns your trust.
+```
+
+### No 'Software Factory' Hype Needed: Deterministic Engineering at 30x PR Volume / 不需要“软件工厂”噱头：月合入万级 PR 仍保持性能提升的工程真相
+- ID: `2118613050462728659` | Category: `engineering` | Date: 2026-11-06
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2118613050462728659
+- Source: https://x.com/poteto/status/2118613050462728659
+- Summary (EN): Pairs @poteto's critique of 'software factory' marketing with AIE talk benchmarks: Grok Bot PRs scaled from 809/mo to 10,926/mo while cold launch improved -31% and long-chat typing p90 improved -59%—driven by deterministic engineering and senior-engineer guardrails.
+- Summary (ZH): 整合了 `@poteto` 对“Software Factory”营销词的吐槽、AIE 大会演讲幻灯片数据与对资深工程师的呼吁：Grok Bot 代码库月合并 PR 从 6 月 809 个飙升到 10 月 10,926 个（230 人合入过代码，产出翻 30 倍），但冷启动耗时反而下降 31%（2669ms->1831ms）、长对话输入延迟 P90 下降 59%（14.2ms->5.8ms）。秘诀不是玄学工厂，而是把 Token 投在确定性越高的地方，守住高级工程师对品味与护栏的责任。
+
+### Automate Anything: Goal vs Process + 5 Bot Onboarding & Interview Prompts / “万物皆可自动化”心法 + 5 个手把手引导 Bot 的核心 Prompt
+- ID: `2123159537016533493` | Category: `automation` | Date: 2026-11-18
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2123159537016533493
+- Source: https://x.com/poteto/status/2123159537016533493
+- Summary (EN): Viral playbook (18K likes, 34K bookmarks): separate Goal from Process, brain-dump via 10-minute voice dictation and require restatement, let the bot interview you one question at a time for tacit edge cases, unify tools with consistent IDs for self-improvement, and convert polling routines to event-based triggers.
+- Summary (ZH): 爆款长文《Automate Anything with Grok Bot》（1.8 万赞 / 3.4 万收藏）全套方法论：1）分清**目标（Goal）**与**流程（Process）**，别把填表发邮件当成目标；2）用**语音口述 10 分钟**像入职培训新人一样把步骤、注意事项、检查标准全倾倒给它，并让它先复述确认；3）用“反向采访 Prompt”逼它挖出你习以为常却忘了讲的隐性经验；4）给它接入数据源和跨系统唯一 ID（订单号/邮箱）让它自己监控评价自我优化；5）把定时轮询转成**事件驱动（Event-based）**例程，只在事件发生时唤醒。
+
+#### 1. Interview Me to Clarify the Goal (1. 让 Bot 采访你以明确目标)
+```text
+Hi Potato, I'd like you to be responsible for a goal, but I'm not sure how to best describe it. Can you ask me some questions and interview me until we have a goal that I'm happy with?
+```
+
+#### 2. Hand Off Process & Confirm Before Executing (2. 移交现有流程并强制先复述确认)
+```text
+Potato, this is how I usually do this goal myself: <process>.
+I want you to think about how you can take this over completely from me. Before you begin, restate what you think my goal and process is in simple English so I can give you feedback and confirm it. I don't want you to start executing on this yet, let's focus on getting the process planned first.
+```
+
+#### 3. Uncover Tacit Knowledge One Question at a Time (3. 挖掘你遗漏的“隐性经验”反问 Prompt)
+```text
+Potato, help me figure out what I haven't told you about this process yet. Ask me questions about how I make decisions, where I get my information, how I check the work, and when you should ask me for help. Ask one question at a time, then walk me through a few examples so I can give you feedback before we automate this.
+```
+
+#### 4. Optimize Process Against the Original Goal (4. 让 Bot 对照终极目标反向优化流程)
+```text
+Review our process against my original goal, and if you see a way to make it better or more efficient, let me know.
+```
+
+#### 5. Convert Routines to Event-Based Triggers (5. 将定时轮询升级为事件驱动 Routine)
+```text
+Convert my existing scheduled routines to event-based ones so you only wake up and run when a relevant event actually happens.
+```
+
+### Automated Release & QA Pipeline: Release Manager Bot + Engineer Bot + Fuzz Swarm / 自动化发版与 QA Fuzz 流水线：发布经理 Bot + 工程师 Bot + 10+ 并发测试蜂群
+- ID: `2107527180263829827` | Category: `automation` | Date: 2026-10-06
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2107527180263829827
+- Source: https://x.com/poteto/status/2107527180263829827
+- Summary (EN): Uses two specialized Slack team bots: `sandcastle` (release manager) runs cuts, DMs PR authors, triggers builds, and launches a 10+ agent `/swarm` fuzz (directed + chaos monkey) against the prior version; when new regressions appear, `poteto` (engineer bot) spins up a Project to triage, fix, and cherry-pick.
+- Summary (ZH): `@poteto` 把整套发版与 QA 交给两个分工明确的 Slack Team Bot：`sandcastle`（发布经理）先跑干跑检查，私信通知所有涉及的 PR 作者确认有无阻塞，然后拉起构建并用 10+ 个带验证技能与 Feature Map 的 Agent 组成自动化 Fuzz Swarm（一部分按路径测，一部分当 Chaos Monkey 随机乱点对比上个稳定版）；一旦发现 P2 新缺陷，人只需在群里 `@sandcastle` 转给工程师 Bot `@poteto` 自动开 Project 修复并 cherry-pick 进发布分支。
+
+### Self-Running Bug Maintenance Loops (Benny): Triage -> 2x Repro -> Human Gate -> Fix PR / 无人值守 Bug 修复流水线（Benny）：分诊 -> 云端双次复现录屏 -> 人类卡点 -> 修复 PR
+- ID: `2058975157503570132` | Category: `automation` | Date: 2026-05-25
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2058975157503570132
+- Source: https://x.com/poteto/status/2058975157503570132
+- Summary (EN): Benny maintenance loop architecture: (1) Triage attachments & history, (2) Cloud Repro must hit the exact broken state twice and attach video (or detect existing fix PRs), (3) Human checkpoint before fixing, (4) Fix on warm build and open draft PR with before/after video. Crucially, every stage can stop the line.
+- Summary (ZH): 综合两篇长文中的 `Benny` 维护流水线设计：1）**Triage** 看附件截图/视频、查版本号/查重/Git 历史后判真伪；2）**Repro** 在云端真机上按同路径**必须连续稳定复现两次**并录好视频截图，若发现已有 PR 修好就直接回复关闭；3）**人类卡点**——修之前先留出时间窗让人类驳回误判；4）**Fix** 基于温热构建写测试、给最小证明修法、附前后对比视频提 Draft PR。最核心原则：**每一环都有权拉响“安灯停线（Stop the Line）”**，防止垃圾流向下一环。
+
+### Rewriting Cursor in 69 Days: 28 Humans, ~22K Agents, 8,851 PRs in One Multiplayer Project / 28 人 + 2.2 万个 Agent 69 天重写 Cursor：多人协作 Project 真实数据
+- ID: `2127626859857002670` | Category: `automation` | Date: 2026-12-01
+- URL: https://tools.xiaosang.cc/poteto-handbook/#item-2127626859857002670
+- Source: https://x.com/poteto/status/2127626859857002670
+- Summary (EN): Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client framework (3–10x faster, lower memory). Telemetry from 69 days in one multiplayer Project: 28 humans sent 9,471 messages -> 21,971 agents -> 233K turns (25x leverage) -> 5.6M tool calls -> 8,851 PRs opened, running 24/7.
+- Summary (ZH): Grok Build 团队在短短 ~6 周至 69 天内基于 Dune 框架彻底重写桌面端并带到 Web（速度提升 3~10 倍、内存更省）。内部统计显示：单一 Multiplayer Project 里共有 28 位人类协作者发了 9,471 条消息，撬动了 21,971 个 Agent（含 9,795 个子 Agent）、23.3 万轮对话（平均每条人话触发 25 轮 Agent 执行）、560 万次工具调用、开出 8,851 个 PR（合入超 3,504 个），且凌晨 5 点低谷仍有 5,304 轮/小时在持续运转。

@@ -1,5 +1,6 @@
 .DS_Store
 node_modules/
 .wrangler/
+.impeccable/
 data/raw_tweets.json
 prototypes/
