@@ -3,130 +3,151 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#F7F4EE" />
-  <title>@poteto 程序员实战与 Prompt 手册 | Editorial Field Manual</title>
-  <meta name="description" content="整理自 Lauren Tan (@poteto) 的 26 篇程序员实战干货与 33 段可一键复制英文原版 Prompt：涵盖 pstack 工程技能、验证闭环、TLA+ 形式化建模与多 Agent 自动化。" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)" />
+  <title>@poteto 程序员实战与 Prompt 手册</title>
+  <meta name="description" content="Lauren Tan (@poteto) 26 篇 AI 工程实战与 33 段可一键复制英文原版 Prompt 手册。" />
   <link rel="canonical" href="https://tools.xiaosang.cc/poteto-handbook/" />
+  <link rel="alternate" type="text/plain" href="./llms.txt" title="Markdown for AI Agents" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tools.xiaosang.cc/poteto-handbook/" />
   <meta property="og:title" content="@poteto 程序员实战与 Prompt 手册" />
-  <meta property="og:description" content="26 篇 AI 工程实战干货 · 33 段可一键复制 Prompt · 中英双语对照口袋手册" />
+  <meta property="og:description" content="26 篇 AI 工程实战 · 33 段可复制英文原版 Prompt" />
   <meta property="og:image" content="https://tools.xiaosang.cc/poteto-handbook/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="@poteto 程序员实战与 Prompt 手册" />
-  <meta name="twitter:description" content="26 篇 AI 工程实战干货 · 33 段可一键复制 Prompt · 中英双语对照口袋手册" />
+  <meta name="twitter:description" content="26 篇 AI 工程实战 · 33 段可复制英文原版 Prompt" />
   <meta name="twitter:image" content="https://tools.xiaosang.cc/poteto-handbook/og-image.png" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./favicon.svg" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("poteto_handbook_theme_v1");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="./styles.css" />
   <script defer src="https://cloud.umami.is/script.js" data-website-id="e01c9f78-4607-4e60-b01c-77c8190b12b4" data-domains="tools.xiaosang.cc,poteto-handbook.pages.dev"></script>
 </head>
 <body>
-  <div class="page-shell">
-    <header class="masthead">
-      <div class="masthead-inner">
-        <div class="brand-row">
-          <div class="brand-mark" aria-hidden="true">
-            <img src="./favicon.svg" alt="" width="38" height="38" />
-          </div>
-          <div class="brand-copy">
-            <div class="eyebrow">POTETO FIELD MANUAL · @poteto</div>
-            <h1 class="site-title">程序员实战与 Prompt 手册</h1>
-          </div>
+  <div class="app-shell" id="appShell" data-view="list">
+    <aside class="sidebar" aria-label="笔记目录">
+      <header class="sidebar-header">
+        <div class="brand">
+          <img src="./favicon.svg" alt="" width="24" height="24" />
+          <span class="brand-name">Poteto 手册</span>
         </div>
-        <p class="site-subtitle" id="siteSubtitle">
-          Lauren Tan（SpaceXSI · Grok @Bot &amp; pstack 作者）实战干货双语精编，含一键复制英文原版 Prompt。
-        </p>
-        <div class="masthead-meta">
-          <div class="meta-pills">
-            <span class="meta-pill" id="statsPill">26 条干货 · 33 段可复制</span>
-            <span class="version-pill" id="versionPill">v__APP_VERSION__</span>
-          </div>
-          <div class="masthead-links">
-            <button type="button" class="head-action-btn" id="openSiteShareBtn">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
-              分享手册
-            </button>
-            <a class="head-link" href="https://github.com/holynova/poteto-handbook" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a class="head-link" href="https://x.com/poteto" target="_blank" rel="noopener noreferrer">@poteto X ↗</a>
-          </div>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="themeBtn" aria-label="切换主题">
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="openSiteShareBtn" aria-label="分享手册">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </button>
         </div>
-      </div>
-    </header>
+      </header>
 
-    <div class="sticky-controls" role="region" aria-label="筛选与检索栏">
-      <div class="controls-inner">
+      <div class="sidebar-controls">
         <div class="search-row">
-          <div class="search-box-wrap">
+          <div class="search-box">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <input
               type="search"
               class="search-input"
               id="searchInput"
-              placeholder="搜索 Prompt、/技能、关键词..."
+              placeholder="搜索"
               autocomplete="off"
-              aria-label="搜索干货与提示词"
+              aria-label="搜索笔记与 Prompt"
             />
+            <kbd class="search-kbd" id="searchKbd" aria-hidden="true">⌘K</kbd>
+            <button type="button" class="search-clear" id="searchClearBtn" hidden aria-label="清除搜索">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
           </div>
-          <button type="button" class="chip-btn" id="promptFilterBtn" aria-pressed="false" title="只看包含可复制 Prompt/命令的条目">
-            仅Prompt
-          </button>
-          <button type="button" class="chip-btn" id="favFilterBtn" aria-pressed="false" title="只看已收藏条目">
-            ★ <span id="favCount">0</span>
-          </button>
-          <button type="button" class="chip-btn" id="langCycleBtn" aria-pressed="false" title="切换中英双语/仅中文/仅英文">
-            双语
+          <button type="button" class="filter-toggle" id="promptFilterBtn" aria-pressed="false" aria-label="仅看含可复制代码块的笔记">可复制</button>
+          <button type="button" class="filter-toggle" id="favFilterBtn" aria-pressed="false" aria-label="仅看收藏">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span class="fav-count" id="favCount" hidden>0</span>
           </button>
         </div>
-        <div class="cat-tabs no-scrollbar" id="catTabs" role="tablist" aria-label="分类导航"></div>
+        <div class="cat-tabs" id="catTabs" role="tablist" aria-label="分类"></div>
       </div>
-    </div>
 
-    <main class="main-content" id="mainContent">
-      <div class="result-bar" id="resultBar" aria-live="polite"></div>
-      <div class="card-list" id="cardList"></div>
-    </main>
+      <div class="note-list" id="noteList" role="listbox" aria-label="笔记列表"></div>
 
-    <footer class="site-footer">
-      <p>
-        内容整理自 <a href="https://x.com/poteto" target="_blank" rel="noopener noreferrer">@poteto (Lauren Tan)</a> 公开推文 ·
-        <a href="https://github.com/holynova/poteto-handbook" target="_blank" rel="noopener noreferrer">GitHub 仓库</a> ·
+      <footer class="sidebar-footer">
+        <a href="https://github.com/holynova/poteto-handbook" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://x.com/poteto" target="_blank" rel="noopener noreferrer">@poteto</a>
+        <a href="./llms.txt">llms.txt</a>
         <span>v__APP_VERSION__</span>
-      </p>
-      <p class="footer-note" id="collectedNote"></p>
-    </footer>
+      </footer>
+    </aside>
+
+    <main class="detail-pane" id="detailPane" aria-label="笔记正文">
+      <div class="detail-toolbar">
+        <div class="toolbar-left">
+          <button type="button" class="back-btn" id="backToListBtn" aria-label="返回笔记目录">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <span>目录</span>
+          </button>
+          <span class="detail-meta" id="detailMeta"></span>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="lang-segment" id="langSegment" role="group" aria-label="语言显示">
+            <button type="button" class="seg-btn" data-lang="bilingual" aria-pressed="true">双语</button>
+            <button type="button" class="seg-btn" data-lang="zh" aria-pressed="false">中</button>
+            <button type="button" class="seg-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button type="button" class="icon-btn" id="detailFavBtn" aria-pressed="false" aria-label="收藏">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="detailShareBtn" aria-label="分享本条">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </button>
+          <a class="icon-btn" id="detailSourceLink" href="https://x.com/poteto" target="_blank" rel="noopener noreferrer" aria-label="打开原帖">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="detail-scroll" id="detailScroll">
+        <article class="note-article" id="noteArticle"></article>
+      </div>
+    </main>
   </div>
 
-  <button type="button" class="back-to-top" id="backToTopBtn" hidden aria-label="回到顶部">
-    ↑ 顶部
-  </button>
-
-  <dialog id="imgDialog" closedby="any" aria-labelledby="imgDialogTitle">
-    <div class="lightbox-card">
-      <div class="lightbox-head">
-        <span id="imgDialogTitle">原帖配图预览</span>
-        <button type="button" class="lightbox-close" id="imgCloseBtn" aria-label="关闭图片预览">✕</button>
-      </div>
-      <img id="imgDialogImg" src="" alt="原帖图表放大预览" />
+  <dialog id="imgDialog" closedby="any" aria-label="图片放大预览">
+    <div class="dialog-surface lightbox-surface">
+      <button type="button" class="dialog-close" id="imgCloseBtn" aria-label="关闭预览">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div id="imgDialogSlot"></div>
     </div>
   </dialog>
 
   <dialog id="shareDialog" closedby="any" aria-labelledby="shareDialogTitle">
-    <div class="share-modal-card">
-      <div class="share-modal-head">
-        <div>
-          <h2 id="shareDialogTitle" class="share-modal-title">分享卡片预览</h2>
-          <p class="share-modal-sub" id="shareModalSub">含本地生成的跳转二维码，可保存长图或直接复制链接</p>
-        </div>
-        <button type="button" class="share-close-btn" id="shareCloseBtn" aria-label="关闭分享弹窗">✕</button>
+    <div class="dialog-surface share-surface">
+      <div class="share-head">
+        <h2 id="shareDialogTitle" class="share-title">分享</h2>
+        <button type="button" class="dialog-close" id="shareCloseBtn" aria-label="关闭">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
       </div>
       <div class="share-canvas-wrap">
-        <canvas id="shareCanvas" aria-label="分享卡片画布预览"></canvas>
+        <canvas id="shareCanvas" aria-label="分享卡片预览"></canvas>
       </div>
       <p class="share-status" id="shareStatus" aria-live="polite"></p>
       <div class="share-actions">
-        <button type="button" class="share-btn share-btn-primary" id="shareDownloadBtn">下载 PNG 卡片</button>
-        <button type="button" class="share-btn share-btn-secondary" id="shareNativeBtn" hidden>系统分享</button>
-        <button type="button" class="share-btn share-btn-secondary" id="shareCopyBtn">复制直达链接</button>
+        <button type="button" class="btn-primary" id="shareDownloadBtn">下载 PNG</button>
+        <button type="button" class="btn-secondary" id="shareNativeBtn" hidden>系统分享</button>
+        <button type="button" class="btn-secondary" id="shareCopyBtn">复制链接</button>
       </div>
     </div>
   </dialog>

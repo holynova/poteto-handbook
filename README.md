@@ -1,26 +1,26 @@
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="poteto-handbook Editorial Field Manual hero showing 26 curated engineering notes and 33 copyable prompts" />
+  <img src="./assets/readme/hero.svg" width="100%" alt="poteto-handbook clean master-detail interface showing 26 engineering notes and 33 copyable prompts" />
 </p>
 
 # poteto-handbook
 
-A mobile-first, bilingual (English / Chinese) field manual distilling practical AI coding workflows, verification loops, `pstack` skills, and ready-to-paste prompts from Lauren Tan ([@poteto](https://x.com/poteto), Principal Engineer at SpaceXSI).
+A clean, Apple Notes–style bilingual field manual distilling practical AI coding workflows, verification loops, `pstack` skills, and ready-to-paste prompts from Lauren Tan ([@poteto](https://x.com/poteto)).
 
 ## Highlights
 
-- **26 Curated Engineering Notes**: Filtered from `@poteto`'s public X posts, threads, and long-form articles across 5 categories—High-Leverage Prompts, Verification Loops & Formal Methods, `pstack` Workflows, Agent-Friendly Engineering, and Multi-Bot Automation.
-- **33 One-Tap Copy Blocks**: Verbatim English prompts, slash commands, Feature Map templates, and engineering checklists with instant clipboard copy and Chinese reference toggles.
-- **Mobile Editorial Reading**: Warm-paper single-column layout (`v1.0.1`), local favorites (`localStorage`), deep-linked cards (`#item-<id>`), zoomable original diagrams, and a 1080px PNG share card generator with local QR codes.
+- **Master-Detail Layout**: Desktop split pane (`344px` index + focused reading pane) and mobile list-to-note navigation (`#item-<id>` deep-link sync).
+- **26 Notes & 33 Verbatim Prompts**: Filtered across 5 categories, with `⌘K` / `/` multi-token search, `↑`/`↓` keyboard navigation, `双语` / `中` / `EN` switching, and one-tap copy.
+- **Light & Dark + Share Cards**: Instant light/dark theme toggle, local favorites (`localStorage`), zoomable original diagrams, 1080px PNG share cards with local QR codes, and a machine-readable `llms.txt` index for AI agents.
 
-## Live Demo & Preview
+## Live Demo & Source
 
 - **Live Demo**: [https://tools.xiaosang.cc/poteto-handbook/](https://tools.xiaosang.cc/poteto-handbook/)
 - **Source Repo**: [https://github.com/holynova/poteto-handbook](https://github.com/holynova/poteto-handbook)
 
 <p align="center">
-  <img src="./assets/screenshot.png" width="360" alt="poteto-handbook mobile field manual screenshot at 390px width" />
+  <img src="./assets/screenshot.png" width="360" alt="poteto-handbook mobile reading view at 390px width" />
 </p>
 
 <p align="center">
@@ -40,4 +40,4 @@ Open `http://127.0.0.1:4318/` to preview the built static bundle (`dist/`).
 
 ## Deploy
 
-This tool is published under the `tools.xiaosang.cc` static tools hub (`hub-tools` on Cloudflare Pages) from the `main` branch `dist/` artifact. See the [Tools Hub Publishing Guide](https://github.com/holynova/holynova.github.io/blob/master/scripts/tools-hub.md).
+Published under the `tools.xiaosang.cc` static tools hub (`hub-tools` on Cloudflare Pages) from the `main` branch `dist/` artifact. See the [Tools Hub Publishing Guide](https://github.com/holynova/holynova.github.io/blob/master/scripts/tools-hub.md).

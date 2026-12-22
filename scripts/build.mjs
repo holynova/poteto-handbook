@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { build as esbuild } from "esbuild";
+import { buildLlmsMarkdown } from "../src/core.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const srcDir = path.join(root, "src");
@@ -14,17 +15,24 @@ fs.rmSync(distDir, { recursive: true, force: true });
 fs.mkdirSync(path.join(distDir, "data", "images"), { recursive: true });
 fs.mkdirSync(path.join(distDir, "vendor"), { recursive: true });
 
-// Inject version into dist/index.html
 const html = fs
   .readFileSync(path.join(srcDir, "index.html"), "utf8")
   .replaceAll("__APP_VERSION__", pkg.version);
 fs.writeFileSync(path.join(distDir, "index.html"), html, "utf8");
 
-for (const file of ["styles.css", "app.js", "favicon.svg"]) {
+for (const file of ["styles.css", "favicon.svg"]) {
   fs.copyFileSync(path.join(srcDir, file), path.join(distDir, file));
 }
 
-// Bundle local browser QR library with zero external runtime deps
+await esbuild({
+  entryPoints: [path.join(srcDir, "main.js")],
+  bundle: true,
+  minify: true,
+  format: "iife",
+  platform: "browser",
+  outfile: path.join(distDir, "app.js"),
+});
+
 await esbuild({
   entryPoints: [path.join(root, "node_modules", "qrcode", "lib", "browser.js")],
   bundle: true,
@@ -35,20 +43,19 @@ await esbuild({
   outfile: path.join(distDir, "vendor", "qrcode.min.js"),
 });
 
-// Copy screenshot as og-image.png if available
 const screenshotSrc = path.join(root, "assets", "screenshot.png");
 if (fs.existsSync(screenshotSrc)) {
   fs.copyFileSync(screenshotSrc, path.join(distDir, "og-image.png"));
 }
 
-// Bundle curated data as JS for instant load over both HTTP(S) and file://
 fs.writeFileSync(
   path.join(distDir, "data", "data-bundle.js"),
-  "window.POTETO_DATA = " + JSON.stringify(data) + ";\n",
+  `window.POTETO_DATA = ${JSON.stringify(data)};\n`,
   "utf8"
 );
 
-// Copy only referenced images into dist/data/images/
+fs.writeFileSync(path.join(distDir, "llms.txt"), buildLlmsMarkdown(data), "utf8");
+
 const copiedImages = new Set();
 for (const item of data.items) {
   for (const rel of item.localImages || []) {

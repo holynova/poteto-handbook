@@ -1,56 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg"
-     width="1200" height="360" viewBox="0 0 1200 360"
-     role="img" aria-labelledby="hero-title hero-desc">
-  <title id="hero-title">poteto-handbook — Mobile Bilingual Field Manual</title>
-  <desc id="hero-desc">Editorial Field Manual compiling 26 practical AI engineering notes and 33 copy-ready prompts from Lauren Tan (@poteto).</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">poteto-handbook — Master-Detail Field Manual</title>
+  <desc id="hero-desc">Minimal bilingual field manual of 26 engineering notes and 33 copyable prompts from Lauren Tan (@poteto).</desc>
 
-  <!-- Warm paper backdrop -->
-  <rect width="1200" height="360" rx="26" fill="#F7F4EE"/>
-  <rect x="1.5" y="1.5" width="1197" height="357" rx="24.5" fill="none" stroke="#E4DDD0" stroke-width="3"/>
+  <rect width="1200" height="360" rx="20" fill="#F7F7F8"/>
+  <rect x="1" y="1" width="1198" height="358" rx="19" fill="none" stroke="#E5E7EB" stroke-width="2"/>
 
-  <!-- Left column: identity & value -->
-  <g id="title-block" transform="translate(56 52)">
-    <rect x="0" y="0" width="52" height="52" rx="14" fill="#C2410C"/>
-    <path d="M15 15C15 13.3 16.3 12 18 12H34C35.7 12 37 13.3 37 15V40L26 33.5L15 40V15Z" fill="#FFFDF9"/>
-    <path d="M20.5 19.5L24.5 22.8L20.5 26" fill="none" stroke="#C2410C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M26.5 26H32" fill="none" stroke="#C2410C" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Split master-detail frame -->
+  <rect x="44" y="34" width="1112" height="292" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <rect x="44" y="34" width="330" height="292" rx="14" fill="#F7F7F8"/>
+  <rect x="360" y="34" width="14" height="292" fill="#F7F7F8"/>
+  <line x1="374" y1="34" x2="374" y2="326" stroke="#E5E7EB" stroke-width="1.5"/>
 
-    <text x="68" y="34" fill="#C2410C" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif" font-size="18" font-weight="700" letter-spacing="1.2">POTETO FIELD MANUAL · @poteto</text>
+  <!-- Sidebar header & search -->
+  <g transform="translate(68 56)">
+    <rect width="26" height="26" rx="7" fill="#111318"/>
+    <path d="M8 10L12 13L8 16" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 16H19" fill="none" stroke="#818CF8" stroke-width="2" stroke-linecap="round"/>
+    <text x="36" y="19" fill="#111318" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif" font-size="16" font-weight="650">Poteto 手册</text>
 
-    <text x="0" y="112" fill="#1C1917" font-family="Georgia, Songti SC, serif" font-size="52" font-weight="700">poteto-handbook</text>
+    <rect x="0" y="42" width="282" height="34" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.2"/>
+    <text x="14" y="64" fill="#5C6370" font-family="-apple-system, PingFang SC, sans-serif" font-size="13">搜索</text>
+    <rect x="242" y="50" width="28" height="18" rx="4" fill="#F7F7F8" stroke="#E5E7EB"/>
+    <text x="256" y="63" text-anchor="middle" fill="#5C6370" font-family="ui-monospace, Menlo, monospace" font-size="11">⌘K</text>
 
-    <text x="0" y="156" fill="#57534E" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif" font-size="22" font-weight="500">Mobile bilingual handbook of @poteto's AI</text>
-    <text x="0" y="186" fill="#57534E" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif" font-size="22" font-weight="500">engineering practices and copy-ready prompts.</text>
+    <rect x="0" y="92" width="282" height="54" rx="8" fill="#E6E8EC"/>
+    <text x="12" y="114" fill="#111318" font-family="-apple-system, PingFang SC, sans-serif" font-size="13.5" font-weight="600">好 Prompt 要带一点“狂妄感”</text>
+    <text x="12" y="134" fill="#5C6370" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5">优化瓶颈性能、清理历史技术债…</text>
 
-    <g transform="translate(0 218)">
-      <rect x="0" y="0" width="136" height="40" rx="20" fill="#FFFDF9" stroke="#D6CBB8" stroke-width="1.5"/>
-      <text x="68" y="26" text-anchor="middle" fill="#1C1917" font-family="-apple-system, PingFang SC, sans-serif" font-size="18" font-weight="700">26 Notes</text>
+    <text x="12" y="172" fill="#111318" font-family="-apple-system, PingFang SC, sans-serif" font-size="13.5" font-weight="600">Prompt 作弊码：empirical(ly)</text>
+    <text x="12" y="192" fill="#5C6370" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5">防止 Agent 空口瞎猜与编造推理…</text>
 
-      <rect x="150" y="0" width="180" height="40" rx="20" fill="#FFF1EB" stroke="#F3C4B0" stroke-width="1.5"/>
-      <text x="240" y="26" text-anchor="middle" fill="#C2410C" font-family="-apple-system, PingFang SC, sans-serif" font-size="18" font-weight="700">33 Copy Blocks</text>
-
-      <rect x="344" y="0" width="144" height="40" rx="20" fill="#1C1917"/>
-      <text x="416" y="26" text-anchor="middle" fill="#FFFDF9" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700">EN / 中文</text>
-    </g>
+    <text x="12" y="228" fill="#111318" font-family="-apple-system, PingFang SC, sans-serif" font-size="13.5" font-weight="600">两步挖出隐式状态机：TLA+</text>
+    <text x="12" y="248" fill="#5C6370" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5">状态建模 + /statechart 状态图…</text>
   </g>
 
-  <!-- Right column: project-native editorial prompt card specimen -->
-  <g id="project-proof" transform="translate(620 38)">
-    <rect x="0" y="0" width="524" height="284" rx="20" fill="#FFFDF9" stroke="#D6CBB8" stroke-width="2"/>
+  <!-- Detail reading pane -->
+  <g transform="translate(414 56)">
+    <text x="0" y="18" fill="#5C6370" font-family="-apple-system, PingFang SC, sans-serif" font-size="13">高杠杆 Prompt · 2026-11-28</text>
+    <rect x="590" y="0" width="110" height="28" rx="7" fill="#F3F4F6" stroke="#E5E7EB"/>
+    <rect x="593" y="3" width="42" height="22" rx="5" fill="#FFFFFF"/>
+    <text x="614" y="18" text-anchor="middle" fill="#111318" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5" font-weight="600">双语</text>
+    <text x="652" y="18" text-anchor="middle" fill="#5C6370" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5">中</text>
+    <text x="682" y="18" text-anchor="middle" fill="#5C6370" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5">EN</text>
 
-    <text x="28" y="38" fill="#C2410C" font-family="-apple-system, PingFang SC, sans-serif" font-size="18" font-weight="700">HIGH-LEVERAGE PROMPTS · 2026-11-28</text>
-    <text x="28" y="76" fill="#1C1917" font-family="Georgia, Songti SC, serif" font-size="25" font-weight="700">Delusional &amp; Empirical Prompts</text>
+    <line x1="-40" y1="40" x2="742" y2="40" stroke="#E5E7EB" stroke-width="1"/>
 
-    <rect x="28" y="96" width="4" height="38" rx="2" fill="#C2410C"/>
-    <rect x="32" y="96" width="464" height="38" rx="6" fill="#FFF1EB"/>
-    <text x="46" y="121" fill="#431407" font-family="-apple-system, PingFang SC, sans-serif" font-size="18" font-weight="600">Push agents past timid bandaid edits</text>
+    <text x="0" y="84" fill="#111318" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif" font-size="26" font-weight="650">poteto-handbook</text>
+    <text x="0" y="114" fill="#5C6370" font-family="-apple-system, PingFang SC, sans-serif" font-size="15">26 engineering notes · 33 copyable English prompts · EN / 中文</text>
 
-    <rect x="28" y="150" width="468" height="110" rx="12" fill="#F3EFE6" stroke="#DFD7C8" stroke-width="1.5"/>
-    <text x="46" y="182" fill="#1C1917" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600">make this 100x faster.</text>
-    <text x="46" y="210" fill="#1C1917" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600">prove claims empirically.</text>
-    <text x="46" y="240" fill="#57534E" font-family="ui-monospace, Menlo, monospace" font-size="18">pstack · TLA+ · /no-comments</text>
+    <rect x="0" y="138" width="700" height="114" rx="10" fill="#F3F4F6" stroke="#E5E7EB" stroke-width="1.2"/>
+    <text x="18" y="166" fill="#5C6370" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" font-weight="600">100x Performance Prompt</text>
+    <rect x="616" y="148" width="66" height="28" rx="6" fill="#FFFFFF" stroke="#D1D5DB"/>
+    <text x="649" y="167" text-anchor="middle" fill="#111318" font-family="-apple-system, PingFang SC, sans-serif" font-size="12" font-weight="500">复制</text>
 
-    <rect x="376" y="164" width="102" height="34" rx="8" fill="#15803D"/>
-    <text x="427" y="187" text-anchor="middle" fill="#FFFDF9" font-family="-apple-system, PingFang SC, sans-serif" font-size="18" font-weight="700">✓ Copy</text>
+    <text x="18" y="200" fill="#111318" font-family="ui-monospace, Menlo, monospace" font-size="14">make this 100x faster. profile first, prove the bottleneck</text>
+    <text x="18" y="224" fill="#111318" font-family="ui-monospace, Menlo, monospace" font-size="14">empirically, and verify the speedup with measurements.</text>
   </g>
 </svg>

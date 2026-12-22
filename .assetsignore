@@ -1,5 +1,6 @@
 .git/
 .github/
+.impeccable/
 node_modules/
 .wrangler/
 .env
@@ -9,6 +10,10 @@ scripts/
 prototypes/
 data/raw_tweets.json
 README.md
+README.zh-CN.md
+AGENTS.md
+PRODUCT.md
+DESIGN.md
 package.json
 .gitignore
 .assetsignore
